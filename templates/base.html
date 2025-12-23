@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category,msg in messages %}
+          <div class="flash {{category}}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+<script>
+  // Auto-hide flash after 3 seconds
+  setTimeout(() => {
+    document.querySelectorAll('.flash').forEach(f => f.style.display = 'none');
+  }, 3000);
+</script>
+
+{% if redirect_to %}
+<script>
+  setTimeout(() => {
+    window.location.href = "{{ url_for(redirect_to) }}";
+  }, 3000);
+</script>
+{% endif %}
+</body>
+</html>

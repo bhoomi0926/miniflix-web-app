@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>🎯 Recommended for You</h2>
+  <ul>
+    {% for id, title, genre in recommendations %}
+      <li>
+        <a href="{{ url_for('movie_details', movie_id=id) }}">
+          <strong>{{ title }}</strong>
+        </a> ({{ genre }})
+      </li>
+    {% else %}
+      <li>No recommendations available.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h2>🆕 Recently Added</h2>
+  <ul>
+    {% for id, title, genre, year in recent %}
+      <li>
+        <a href="{{ url_for('movie_details', movie_id=id) }}">
+          <strong>{{ title }}</strong>
+        </a> ({{ genre }}, {{ year }})
+      </li>
+    {% else %}
+      <li>No recent movies.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h2>⭐ Most Popular</h2>
+  <ul>
+    {% for id, title, genre, popularity in popular %}
+      <li>
+        <a href="{{ url_for('movie_details', movie_id=id) }}">
+          <strong>{{ title }}</strong>
+        </a> ({{ genre }}, score {{ popularity|round(1) }})
+      </li>
+    {% else %}
+      <li>No popular movies.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

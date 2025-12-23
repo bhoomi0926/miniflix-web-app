@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>{{ movie.title }}</h2>
+  <p><strong>Genre:</strong> {{ movie.genre }}</p>
+  <p><strong>Release Year:</strong> {{ movie.release_year }}</p>
+  <p><strong>Popularity Score:</strong> {{ movie.popularity }}</p>
+
+  <img src="https://via.placeholder.com/300x450?text={{ movie.title }}" alt="{{ movie.title }} poster" style="margin:20px 0;">
+
+  <div>
+    <button>▶ Play</button>
+    <button>➕ Add to My List</button>
+  </div>
+</div>
+{% endblock %}
